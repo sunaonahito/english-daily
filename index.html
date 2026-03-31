@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Daily - 日常英会話マスター</title>
+<meta name="description" content="日常英会話をインタラクティブに学習。カフェ、空港、レストランなど実践的なシーンで英語力UP！">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-primary:#0a0e27;--bg-secondary:#131640;--bg-card:rgba(255,255,255,0.06);
+  --text-primary:#e8eaf6;--text-secondary:#9fa8da;--text-muted:#5c6bc0;
+  --accent:#00e5a0;--accent2:#00b8d4;--accent-glow:rgba(0,229,160,0.3);
+  --gradient:linear-gradient(135deg,#00e5a0,#00b8d4);
+  --glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.12);
+  --radius:16px;--radius-sm:10px;--shadow:0 8px 32px rgba(0,0,0,0.3);
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(0,229,160,0.05) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(0,184,212,0.05) 0%,transparent 50%);z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,14,39,0.85);border-bottom:1px solid var(--glass-border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.3rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:6px}
+.nav-link{padding:8px 16px;border-radius:var(--radius-sm);color:var(--text-secondary);cursor:pointer;transition:var(--transition);font-size:0.85rem;font-weight:500;border:none;background:none}
+.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-glow)}
+
+/* SCREENS */
+.screen{display:none;padding:80px 24px 40px;max-width:1100px;margin:0 auto;position:relative;z-index:1;min-height:100vh}
+.screen.active{display:block;animation:fadeUp 0.5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:16px;line-height:1.2}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text-secondary);font-size:1.1rem;max-width:540px;margin:0 auto 32px}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:20px}
+.scene-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.scene-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);transform:scaleX(0);transition:transform 0.4s ease;transform-origin:left}
+.scene-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 40px rgba(0,229,160,0.15)}
+.scene-card:hover::before{transform:scaleX(1)}
+.scene-icon{font-size:2.5rem;margin-bottom:12px}
+.scene-card h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.scene-card p{color:var(--text-secondary);font-size:0.85rem;line-height:1.5}
+.scene-badge{position:absolute;top:16px;right:16px;font-size:0.7rem;padding:4px 10px;border-radius:20px;font-weight:600}
+.badge-beginner{background:rgba(0,229,160,0.15);color:var(--accent)}
+.badge-intermediate{background:rgba(255,183,77,0.15);color:#ffb74d}
+
+/* CHAT */
+.chat-header{display:flex;align-items:center;gap:16px;padding:20px;background:var(--glass);border-radius:var(--radius);margin-bottom:20px;border:1px solid var(--glass-border)}
+.chat-header h2{font-size:1.2rem;font-weight:700}
+.chat-header p{color:var(--text-secondary);font-size:0.8rem}
+.back-btn{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:var(--transition);flex-shrink:0}
+.back-btn:hover{background:var(--accent);color:var(--bg-primary)}
+.chat-area{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.msg{max-width:80%;padding:14px 18px;border-radius:var(--radius);font-size:0.9rem;line-height:1.6;animation:msgIn 0.4s ease}
+@keyframes msgIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.msg-npc{background:var(--glass);border:1px solid var(--glass-border);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--gradient);color:var(--bg-primary);align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+.msg-hint{font-size:0.78rem;color:var(--text-muted);padding:4px 18px;align-self:flex-start;font-style:italic}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.choice-btn{padding:14px 20px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--glass-border);color:var(--text-primary);cursor:pointer;text-align:left;font-size:0.9rem;transition:var(--transition);font-family:'Inter',sans-serif;line-height:1.5}
+.choice-btn:hover{border-color:var(--accent);background:rgba(0,229,160,0.1);transform:translateX(6px)}
+.choice-btn.correct{border-color:var(--accent);background:rgba(0,229,160,0.2);animation:pulse 0.5s ease}
+.choice-btn.wrong{border-color:#ef5350;background:rgba(239,83,80,0.15)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.scene-complete{text-align:center;padding:40px 20px;background:var(--glass);border-radius:var(--radius);border:1px solid var(--glass-border);animation:fadeUp 0.6s ease}
+.scene-complete h3{font-size:1.5rem;margin:16px 0 8px}
+.scene-complete p{color:var(--text-secondary);margin-bottom:24px}
+.btn-primary{padding:12px 32px;border-radius:var(--radius-sm);background:var(--gradient);color:var(--bg-primary);border:none;font-weight:700;font-size:0.9rem;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 6px 24px var(--accent-glow)}
+.btn-outline{padding:12px 32px;border-radius:var(--radius-sm);background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:600;font-size:0.9rem;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif;margin-left:10px}
+.btn-outline:hover{background:rgba(0,229,160,0.1)}
+
+/* PHRASEBOOK */
+.phrase-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{padding:8px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);cursor:pointer;font-size:0.8rem;font-weight:500;transition:var(--transition);font-family:'Inter',sans-serif}
+.filter-btn.active,.filter-btn:hover{background:var(--gradient);color:var(--bg-primary);border-color:transparent}
+.phrase-list{display:flex;flex-direction:column;gap:12px}
+.phrase-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 22px;transition:var(--transition)}
+.phrase-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.phrase-en{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.phrase-ja{font-size:0.85rem;color:var(--text-secondary)}
+.phrase-scene{font-size:0.7rem;color:var(--accent);margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+
+/* QUIZ */
+.quiz-progress{height:6px;background:var(--glass);border-radius:3px;margin-bottom:30px;overflow:hidden}
+.quiz-progress-bar{height:100%;background:var(--gradient);border-radius:3px;transition:width 0.5s ease}
+.quiz-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:36px;text-align:center}
+.quiz-q-num{font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.quiz-question{font-size:1.2rem;font-weight:600;margin-bottom:28px;line-height:1.5}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{padding:14px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);cursor:pointer;transition:var(--transition);font-size:0.9rem;font-family:'Inter',sans-serif;color:var(--text-primary)}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(0,229,160,0.08)}
+.quiz-opt.correct{border-color:var(--accent);background:rgba(0,229,160,0.2);color:var(--accent)}
+.quiz-opt.wrong{border-color:#ef5350;background:rgba(239,83,80,0.12);color:#ef5350}
+.quiz-opt.disabled{pointer-events:none}
+.quiz-result{text-align:center;padding:40px;animation:fadeUp 0.5s ease}
+.quiz-score{font-size:4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* PROGRESS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:30px}
+.stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;text-align:center}
+.stat-value{font-size:2.2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:0.8rem;color:var(--text-secondary);margin-top:4px}
+.progress-list{display:flex;flex-direction:column;gap:12px}
+.progress-item{display:flex;align-items:center;gap:16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 22px}
+.progress-icon{font-size:1.8rem}
+.progress-info{flex:1}
+.progress-info h4{font-size:0.95rem;font-weight:600}
+.progress-info p{font-size:0.78rem;color:var(--text-secondary)}
+.progress-bar-bg{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:8px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--gradient);border-radius:3px;transition:width 0.8s ease}
+.progress-pct{font-weight:700;color:var(--accent);font-size:0.9rem;min-width:45px;text-align:right}
+
+.section-title{font-size:1.6rem;font-weight:800;margin-bottom:24px}
+.section-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .quiz-options{grid-template-columns:1fr}
+  .scene-grid{grid-template-columns:1fr}
+  .nav-link span{display:none}
+  .hero h1{font-size:1.8rem}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">✦ English Daily</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showScreen('home')">🏠<span> ホーム</span></button>
+    <button class="nav-link" onclick="showScreen('phrases')">📖<span> フレーズ</span></button>
+    <button class="nav-link" onclick="showScreen('quiz')">🧠<span> クイズ</span></button>
+    <button class="nav-link" onclick="showScreen('progress')">📊<span> 進捗</span></button>
+  </div>
+</nav>
+
+<div id="home" class="screen active">
+  <div class="hero">
+    <h1>日常英会話を<br><span>マスターしよう</span></h1>
+    <p>実際のシチュエーションで使える英会話を、ロールプレイ形式で楽しく練習。6つのシーンであなたの英語力を磨きましょう！</p>
+  </div>
+  <div class="scene-grid" id="sceneGrid"></div>
+</div>
+
+<div id="chat" class="screen">
+  <div class="chat-header">
+    <button class="back-btn" onclick="showScreen('home')">←</button>
+    <div><h2 id="chatTitle"></h2><p id="chatDesc"></p></div>
+  </div>
+  <div class="chat-area" id="chatArea"></div>
+</div>
+
+<div id="phrases" class="screen">
+  <h2 class="section-title">📖 <span>フレーズブック</span></h2>
+  <div class="phrase-filters" id="phraseFilters"></div>
+  <div class="phrase-list" id="phraseList"></div>
+</div>
+
+<div id="quiz" class="screen">
+  <h2 class="section-title">🧠 <span>英会話クイズ</span></h2>
+  <div class="quiz-progress"><div class="quiz-progress-bar" id="quizBar"></div></div>
+  <div id="quizContent"></div>
+</div>
+
+<div id="progress" class="screen">
+  <h2 class="section-title">📊 <span>学習の進捗</span></h2>
+  <div class="stats-grid" id="statsGrid"></div>
+  <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">シーン別進捗</h3>
+  <div class="progress-list" id="progressList"></div>
+  <div style="text-align:center;margin-top:32px">
+    <button class="btn-outline" onclick="if(confirm('学習データをリセットしますか？')){localStorage.removeItem('engDaily');location.reload()}">🗑 データリセット</button>
+  </div>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const SCENES=[
+{id:'cafe',icon:'☕',title:'カフェで注文',desc:'コーヒーショップでの注文・カスタマイズ・支払い',level:'beginner',
+ conv:[
+  {npc:"Hi! Welcome to Bean & Brew. What can I get for you today?",hint:"飲み物を注文しましょう",
+   choices:["Can I have a latte, please?","I want coffee now.","Latte give me."],correct:0,
+   reply:"Sure! What size would you like? We have small, medium, and large."},
+  {npc:"Sure! What size would you like? We have small, medium, and large.",hint:"サイズを選びましょう",
+   choices:["A medium, please.","The big one.","I don't care about size."],correct:0,
+   reply:"Great choice! Would you like any extra shots or flavor?"},
+  {npc:"Great choice! Would you like any extra shots or flavor?",hint:"カスタマイズを伝えましょう",
+   choices:["Could I add an extra shot of espresso?","Put more coffee.","No want."],correct:0,
+   reply:"Of course! Anything else I can get for you?"},
+  {npc:"Of course! Anything else I can get for you?",hint:"追加注文や会計を伝えましょう",
+   choices:["That's all, thank you. How much is it?","No more. Money?","Give me bill."],correct:0,
+   reply:"That'll be $5.50. Cash or card?"},
+  {npc:"That'll be $5.50. Cash or card?",hint:"支払い方法を伝えましょう",
+   choices:["I'll pay by card, please.","Card me.","Use this."],correct:0,
+   reply:"Here you go! Your latte will be ready in just a moment. Have a great day! ☕"}
+ ],
+ phrases:[
+  {en:"Can I have a ~, please?",ja:"〜をいただけますか？"},
+  {en:"What size would you like?",ja:"サイズはどうなさいますか？"},
+  {en:"Could I add ~?",ja:"〜を追加できますか？"},
+  {en:"That's all, thank you.",ja:"以上です、ありがとう。"},
+  {en:"I'll pay by card.",ja:"カードで支払います。"},
+  {en:"For here or to go?",ja:"店内ですか、お持ち帰りですか？"},
+  {en:"To go, please.",ja:"持ち帰りでお願いします。"}
+ ]},
+
+{id:'airport',icon:'✈️',title:'空港でチェックイン',desc:'チェックイン・手荷物預け・搭乗手続き',level:'intermediate',
+ conv:[
+  {npc:"Good morning. May I see your passport and booking confirmation?",hint:"パスポートと予約確認を見せましょう",
+   choices:["Here you go. I have an e-ticket on my phone.","Passport here. Look phone.","Take this."],correct:0,
+   reply:"Thank you. Are you checking any bags today?"},
+  {npc:"Thank you. Are you checking any bags today?",hint:"預け荷物について伝えましょう",
+   choices:["Yes, I'd like to check one suitcase, please.","One bag go down.","Bag yes."],correct:0,
+   reply:"Please place it on the scale. Would you like a window or aisle seat?"},
+  {npc:"Please place it on the scale. Would you like a window or aisle seat?",hint:"座席の希望を伝えましょう",
+   choices:["A window seat, please, if available.","Window.","Sit by glass."],correct:0,
+   reply:"You're all set! Gate B12, boarding starts at 10:30."},
+  {npc:"You're all set! Gate B12, boarding starts at 10:30. Have a great flight!",hint:"お礼を言いましょう",
+   choices:["Thank you so much! Have a nice day.","OK bye.","Thanks go now."],correct:0,
+   reply:"You're welcome! Enjoy your trip! ✈️"}
+ ],
+ phrases:[
+  {en:"Here you go.",ja:"はい、どうぞ。"},
+  {en:"I'd like to check one suitcase.",ja:"スーツケースを1つ預けたいです。"},
+  {en:"A window seat, please.",ja:"窓側の席をお願いします。"},
+  {en:"What gate do I go to?",ja:"どのゲートに行けばいいですか？"},
+  {en:"What time does boarding start?",ja:"搭乗は何時からですか？"},
+  {en:"Is there a delay?",ja:"遅延はありますか？"}
+ ]},
+
+{id:'shopping',icon:'🛍️',title:'ショッピング',desc:'商品探し・試着・サイズ確認・支払い',level:'beginner',
+ conv:[
+  {npc:"Hi there! Can I help you find anything today?",hint:"探しているものを伝えましょう",
+   choices:["Yes, I'm looking for a winter jacket.","Jacket want.","Where coat?"],correct:0,
+   reply:"We have a great selection! What size are you looking for?"},
+  {npc:"We have a great selection! What size are you looking for?",hint:"サイズを伝えましょう",
+   choices:["I'm usually a medium. Could I try this one on?","Medium. Try.","I don't know my size."],correct:0,
+   reply:"Of course! The fitting rooms are right over there."},
+  {npc:"How does it fit?",hint:"試着の感想を伝えましょう",
+   choices:["It fits well, but do you have it in black?","Good. Black?","This OK."],correct:0,
+   reply:"Let me check... Yes, we do! Here you go."},
+  {npc:"Would you like to take it?",hint:"購入を決めましょう",
+   choices:["Yes, I'll take it! Is it on sale by any chance?","Buy. Cheap?","Give me."],correct:0,
+   reply:"You're in luck — it's 20% off today! That'll be $80."},
+  {npc:"That'll be $80. Would you like a bag?",hint:"袋を頼みましょう",
+   choices:["Yes, please. Thank you for your help!","Bag yes.","OK money."],correct:0,
+   reply:"My pleasure! Enjoy your new jacket! 🛍️"}
+ ],
+ phrases:[
+  {en:"I'm looking for ~.",ja:"〜を探しています。"},
+  {en:"Could I try this on?",ja:"試着してもいいですか？"},
+  {en:"Do you have it in ~?",ja:"〜色はありますか？"},
+  {en:"I'll take it.",ja:"これにします。"},
+  {en:"Is it on sale?",ja:"セール中ですか？"},
+  {en:"Do you have a smaller/larger size?",ja:"もっと小さい/大きいサイズはありますか？"}
+ ]},
+
+{id:'restaurant',icon:'🍽️',title:'レストランで食事',desc:'予約確認・注文・特別リクエスト・会計',level:'beginner',
+ conv:[
+  {npc:"Good evening! Do you have a reservation?",hint:"予約の有無を伝えましょう",
+   choices:["Yes, I have a reservation under Tanaka for two.","Table two.","I reserved."],correct:0,
+   reply:"Ah yes, right this way please! Here's the menu."},
+  {npc:"Are you ready to order, or do you need a few more minutes?",hint:"注文の準備状況を伝えましょう",
+   choices:["Could we have a few more minutes, please?","Wait.","Not yet ready give time."],correct:0,
+   reply:"Of course! Take your time. I'll be back shortly."},
+  {npc:"Ready to order now?",hint:"料理を注文しましょう",
+   choices:["Yes! I'll have the grilled salmon, please. Does it come with a side?","Salmon.","Fish give."],correct:0,
+   reply:"Great choice! It comes with roasted vegetables. Anything to drink?"},
+  {npc:"It comes with roasted vegetables. Anything to drink?",hint:"飲み物を注文しましょう",
+   choices:["Could I have a glass of white wine, please?","Wine white.","Drink want."],correct:0,
+   reply:"Perfect! I'll get that started for you right away."},
+  {npc:"How was everything?",hint:"食事の感想を伝え会計を頼みましょう",
+   choices:["It was delicious, thank you! Could we get the check, please?","Good. Bill.","Pay now."],correct:0,
+   reply:"Of course! Here you go. Thank you for dining with us! 🍽️"}
+ ],
+ phrases:[
+  {en:"I have a reservation under ~.",ja:"〜の名前で予約しています。"},
+  {en:"Could we have a few more minutes?",ja:"もう少しお時間いただけますか？"},
+  {en:"I'll have the ~, please.",ja:"〜をお願いします。"},
+  {en:"Does it come with ~?",ja:"〜は付いていますか？"},
+  {en:"Could we get the check?",ja:"お会計をお願いできますか？"},
+  {en:"Is there a service charge?",ja:"サービス料は含まれていますか？"}
+ ]},
+
+{id:'hotel',icon:'🏨',title:'ホテルに宿泊',desc:'チェックイン・設備確認・リクエスト・チェックアウト',level:'intermediate',
+ conv:[
+  {npc:"Welcome to Grand Park Hotel! Do you have a reservation?",hint:"チェックインしましょう",
+   choices:["Yes, I have a reservation. The name is Tanaka.","Room booked.","Stay here."],correct:0,
+   reply:"Let me look that up... Yes! A double room for 3 nights. May I see your ID?"},
+  {npc:"Here's your key card. You're in room 512 on the 5th floor. Breakfast is from 7 to 10 AM.",hint:"設備について質問しましょう",
+   choices:["Thank you! Is there Wi-Fi available in the room?","WiFi?","When eat?"],correct:0,
+   reply:"Yes! The network is 'GrandPark' and the password is on your key card holder."},
+  {npc:"Is there anything else you need?",hint:"追加リクエストをしましょう",
+   choices:["Could I get some extra towels, please?","Towel more.","Need things."],correct:0,
+   reply:"Of course! I'll have housekeeping bring them up right away."},
+  {npc:"Good morning! Ready to check out?",hint:"チェックアウトしましょう",
+   choices:["Yes, please. Was there anything charged to the room?","Check out. Extra money?","Go now. Pay?"],correct:0,
+   reply:"Just the minibar — $12 total. Everything else is covered. We hope you enjoyed your stay! 🏨"}
+ ],
+ phrases:[
+  {en:"I have a reservation. The name is ~.",ja:"予約しています。名前は〜です。"},
+  {en:"Is there Wi-Fi available?",ja:"Wi-Fiは使えますか？"},
+  {en:"Could I get some extra ~?",ja:"追加の〜をもらえますか？"},
+  {en:"What time is checkout?",ja:"チェックアウトは何時ですか？"},
+  {en:"Could you call a taxi for me?",ja:"タクシーを呼んでいただけますか？"},
+  {en:"Was there anything charged to the room?",ja:"部屋付けの料金はありますか？"}
+ ]},
+
+{id:'directions',icon:'🗺️',title:'道を尋ねる',desc:'場所を聞く・道順の理解・お礼',level:'beginner',
+ conv:[
+  {npc:"(You need to find the nearest train station...)",hint:"通りがかりの人に声をかけましょう",
+   choices:["Excuse me, could you tell me how to get to the train station?","Station where?","Hey, train?"],correct:0,
+   reply:"Sure! Go straight down this street for about two blocks."},
+  {npc:"Go straight down this street for about two blocks.",hint:"詳しい道順を聞きましょう",
+   choices:["OK, and then what? Do I turn somewhere?","Then?","More info."],correct:0,
+   reply:"Then turn left at the traffic light. You'll see it on your right."},
+  {npc:"Then turn left at the traffic light. You'll see it on your right.",hint:"所要時間を確認しましょう",
+   choices:["How long does it take to walk there?","Time walk?","Far?"],correct:0,
+   reply:"About 5 minutes on foot. You can't miss it!"},
+  {npc:"About 5 minutes on foot. You can't miss it!",hint:"お礼を言いましょう",
+   choices:["Thank you so much! That's really helpful.","OK thanks.","Bye."],correct:0,
+   reply:"No problem! Have a good day! 🗺️"}
+ ],
+ phrases:[
+  {en:"Excuse me, could you tell me how to get to ~?",ja:"すみません、〜への行き方を教えていただけますか？"},
+  {en:"Go straight and turn left/right.",ja:"まっすぐ行って左/右に曲がってください。"},
+  {en:"How long does it take?",ja:"どのくらいかかりますか？"},
+  {en:"Is it within walking distance?",ja:"歩いて行ける距離ですか？"},
+  {en:"You can't miss it.",ja:"すぐわかりますよ。"},
+  {en:"Where is the nearest ~?",ja:"一番近い〜はどこですか？"}
+ ]}
+];
+
+/* QUIZ DATA */
+const QUIZZES=[
+ {q:"カフェで「ラテをください」は？",opts:["Can I have a latte, please?","Give me latte.","Latte I want.","One latte take."],ans:0,scene:'cafe'},
+ {q:"「持ち帰りで」を英語で？",opts:["To go, please.","Take out please.","Bring home.","Outside eat."],ans:0,scene:'cafe'},
+ {q:"「サイズはどうなさいますか？」は？",opts:["What size would you like?","How big you want?","Size please?","Which size take?"],ans:0,scene:'cafe'},
+ {q:"空港で「窓側の席をお願いします」は？",opts:["A window seat, please.","Window sit me.","I sit window.","Near glass please."],ans:0,scene:'airport'},
+ {q:"「スーツケースを預けたいです」は？",opts:["I'd like to check one suitcase.","Bag go down.","Suitcase give.","Put bag away."],ans:0,scene:'airport'},
+ {q:"「搭乗は何時からですか？」は？",opts:["What time does boarding start?","When go plane?","Plane time?","Board when start?"],ans:0,scene:'airport'},
+ {q:"「試着してもいいですか？」は？",opts:["Could I try this on?","Can wear this?","Test clothes?","I fitting this?"],ans:0,scene:'shopping'},
+ {q:"「〜を探しています」は？",opts:["I'm looking for ~.","I find ~.","I search ~.","Where is ~ I need?"],ans:0,scene:'shopping'},
+ {q:"「セール中ですか？」は？",opts:["Is it on sale?","Cheap now?","Discount have?","Sale this?"],ans:0,scene:'shopping'},
+ {q:"「〜の名前で予約しています」は？",opts:["I have a reservation under ~.","Book name ~.","Reserve ~ name.","My name ~ table."],ans:0,scene:'restaurant'},
+ {q:"「お会計をお願いします」は？",opts:["Could we get the check, please?","Money give please.","Pay now want.","Bill bring."],ans:0,scene:'restaurant'},
+ {q:"「もう少しお時間いただけますか？」は？",opts:["Could we have a few more minutes?","Wait more time.","Time please more.","Give time us."],ans:0,scene:'restaurant'},
+ {q:"「Wi-Fiは使えますか？」は？",opts:["Is there Wi-Fi available?","WiFi have?","Internet give?","Can WiFi?"],ans:0,scene:'hotel'},
+ {q:"「追加のタオルをもらえますか？」は？",opts:["Could I get some extra towels?","Towel more give.","Extra towel want.","More towel bring."],ans:0,scene:'hotel'},
+ {q:"「〜への行き方を教えてください」は？",opts:["Could you tell me how to get to ~?","Where go ~?","~ how arrive?","Tell me ~ way."],ans:0,scene:'directions'},
+ {q:"「歩いて行ける距離ですか？」は？",opts:["Is it within walking distance?","Walk can go?","Near enough walk?","Foot distance OK?"],ans:0,scene:'directions'}
+];
+
+/* ===== STATE ===== */
+let state={screen:'home',currentScene:null,chatStep:0,quizIdx:0,quizScore:0,quizOrder:[],phraseFilter:'all'};
+let progress=JSON.parse(localStorage.getItem('engDaily')||'{}');
+if(!progress.completed) progress={completed:{},quizBest:0,totalPractice:0};
+
+function save(){localStorage.setItem('engDaily',JSON.stringify(progress))}
+
+/* ===== NAV ===== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navMap={home:0,phrases:1,quiz:2,progress:3};
+  if(navMap[id]!==undefined) document.querySelectorAll('.nav-link')[navMap[id]].classList.add('active');
+  state.screen=id;
+  window.scrollTo(0,0);
+  if(id==='phrases') renderPhrases();
+  if(id==='quiz') startQuiz();
+  if(id==='progress') renderProgress();
+}
+
+/* ===== HOME ===== */
+function renderHome(){
+  const grid=document.getElementById('sceneGrid');
+  grid.innerHTML=SCENES.map(s=>{
+    const done=progress.completed[s.id];
+    return `<div class="scene-card" onclick="startScene('${s.id}')">
+      <span class="scene-badge ${s.level==='beginner'?'badge-beginner':'badge-intermediate'}">${s.level==='beginner'?'初級':'中級'}</span>
+      <div class="scene-icon">${s.icon}</div>
+      <h3>${s.title}${done?' ✅':''}</h3>
+      <p>${s.desc}</p>
+    </div>`}).join('');
+}
+
+/* ===== CHAT ===== */
+function startScene(id){
+  const scene=SCENES.find(s=>s.id===id);
+  state.currentScene=scene;state.chatStep=0;
+  document.getElementById('chatTitle').textContent=scene.icon+' '+scene.title;
+  document.getElementById('chatDesc').textContent=scene.desc;
+  document.getElementById('chatArea').innerHTML='';
+  showScreen('chat');
+  progress.totalPractice=(progress.totalPractice||0)+1;save();
+  nextChatStep();
+}
+
+function nextChatStep(){
+  const scene=state.currentScene;
+  if(state.chatStep>=scene.conv.length){showComplete();return}
+  const step=scene.conv[state.chatStep];
+  const area=document.getElementById('chatArea');
+  setTimeout(()=>{
+    area.innerHTML+=`<div class="msg msg-npc">${step.npc}</div>`;
+    area.innerHTML+=`<div class="msg-hint">💡 ${step.hint}</div>`;
+    area.innerHTML+=`<div class="choices">${step.choices.map((c,i)=>
+      `<button class="choice-btn" onclick="selectChoice(${i})">${c}</button>`).join('')}</div>`;
+    area.scrollTop=area.scrollHeight;
+    window.scrollTo(0,document.body.scrollHeight);
+  },400);
+}
+
+function selectChoice(idx){
+  const step=state.currentScene.conv[state.chatStep];
+  const btns=document.querySelectorAll('.choices:last-of-type .choice-btn');
+  btns.forEach((b,i)=>{
+    b.classList.add(i===step.correct?'correct':'wrong');
+    b.style.pointerEvents='none';
+  });
+  const area=document.getElementById('chatArea');
+  setTimeout(()=>{
+    area.innerHTML+=`<div class="msg msg-user">${step.choices[idx===step.correct?idx:step.correct]}</div>`;
+    if(step.reply){
+      setTimeout(()=>{
+        area.innerHTML+=`<div class="msg msg-npc">${step.reply}</div>`;
+        window.scrollTo(0,document.body.scrollHeight);
+      },600);
+    }
+    state.chatStep++;
+    setTimeout(()=>nextChatStep(),1200);
+    window.scrollTo(0,document.body.scrollHeight);
+  },800);
+}
+
+function showComplete(){
+  const area=document.getElementById('chatArea');
+  const scene=state.currentScene;
+  progress.completed[scene.id]=true;save();
+  area.innerHTML+=`<div class="scene-complete">
+    <div style="font-size:3rem">🎉</div>
+    <h3>シーンクリア！</h3>
+    <p>「${scene.title}」の会話練習が完了しました！</p>
+    <button class="btn-primary" onclick="showScreen('home')">ホームに戻る</button>
+    <button class="btn-outline" onclick="startScene('${scene.id}')">もう一度練習</button>
+  </div>`;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+/* ===== PHRASES ===== */
+function renderPhrases(){
+  const fDiv=document.getElementById('phraseFilters');
+  fDiv.innerHTML=`<button class="filter-btn ${state.phraseFilter==='all'?'active':''}" onclick="filterPhrases('all')">すべて</button>`
+    +SCENES.map(s=>`<button class="filter-btn ${state.phraseFilter===s.id?'active':''}" onclick="filterPhrases('${s.id}')">${s.icon} ${s.title}</button>`).join('');
+  const list=document.getElementById('phraseList');
+  let phrases=[];
+  SCENES.forEach(s=>{
+    const ps=s.phrases.map(p=>({...p,scene:s.title,icon:s.icon,sid:s.id}));
+    if(state.phraseFilter==='all'||state.phraseFilter===s.id) phrases=phrases.concat(ps);
+  });
+  list.innerHTML=phrases.map(p=>`<div class="phrase-item">
+    <div class="phrase-en">${p.en}</div>
+    <div class="phrase-ja">${p.ja}</div>
+    <div class="phrase-scene">${p.icon} ${p.scene}</div>
+  </div>`).join('');
+}
+function filterPhrases(f){state.phraseFilter=f;renderPhrases()}
+
+/* ===== QUIZ ===== */
+function startQuiz(){
+  state.quizIdx=0;state.quizScore=0;
+  state.quizOrder=[...Array(QUIZZES.length).keys()].sort(()=>Math.random()-0.5).slice(0,10);
+  renderQuiz();
+}
+function renderQuiz(){
+  const bar=document.getElementById('quizBar');
+  bar.style.width=(state.quizIdx/state.quizOrder.length*100)+'%';
+  if(state.quizIdx>=state.quizOrder.length){showQuizResult();return}
+  const q=QUIZZES[state.quizOrder[state.quizIdx]];
+  const scene=SCENES.find(s=>s.id===q.scene);
+  document.getElementById('quizContent').innerHTML=`<div class="quiz-card">
+    <div class="quiz-q-num">${scene.icon} Question ${state.quizIdx+1} / ${state.quizOrder.length}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>
+      `<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div>
+  </div>`;
+}
+function answerQuiz(idx){
+  const q=QUIZZES[state.quizOrder[state.quizIdx]];
+  const btns=document.querySelectorAll('.quiz-opt');
+  btns.forEach((b,i)=>{b.classList.add(i===q.ans?'correct':(i===idx?'wrong':''));b.classList.add('disabled')});
+  if(idx===q.ans) state.quizScore++;
+  setTimeout(()=>{state.quizIdx++;renderQuiz()},1200);
+}
+function showQuizResult(){
+  const pct=Math.round(state.quizScore/state.quizOrder.length*100);
+  if(pct>=(progress.quizBest||0)){progress.quizBest=pct;save()}
+  document.getElementById('quizBar').style.width='100%';
+  let msg=pct>=80?'🌟 素晴らしい！':pct>=50?'👍 いい調子！':'📚 もう少し練習しましょう！';
+  document.getElementById('quizContent').innerHTML=`<div class="quiz-result">
+    <div class="quiz-score">${pct}%</div>
+    <h3 style="margin:16px 0 8px">${msg}</h3>
+    <p style="color:var(--text-secondary);margin-bottom:24px">${state.quizScore} / ${state.quizOrder.length} 問正解</p>
+    <button class="btn-primary" onclick="startQuiz()">もう一度挑戦</button>
+    <button class="btn-outline" onclick="showScreen('home')">ホームに戻る</button>
+  </div>`;
+}
+
+/* ===== PROGRESS ===== */
+function renderProgress(){
+  const completed=Object.keys(progress.completed||{}).length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-value">${completed}/6</div><div class="stat-label">クリア済みシーン</div></div>
+    <div class="stat-card"><div class="stat-value">${progress.quizBest||0}%</div><div class="stat-label">クイズ最高スコア</div></div>
+    <div class="stat-card"><div class="stat-value">${progress.totalPractice||0}</div><div class="stat-label">総練習回数</div></div>
+    <div class="stat-card"><div class="stat-value">${Math.round(completed/6*100)}%</div><div class="stat-label">全体進捗率</div></div>`;
+  document.getElementById('progressList').innerHTML=SCENES.map(s=>{
+    const done=progress.completed[s.id];
+    return `<div class="progress-item">
+      <div class="progress-icon">${s.icon}</div>
+      <div class="progress-info"><h4>${s.title}</h4><p>${done?'クリア済み ✅':'未クリア'}</p>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${done?100:0}%"></div></div>
+      </div>
+      <div class="progress-pct">${done?'100':'0'}%</div>
+    </div>`}).join('');
+}
+
+/* INIT */
+renderHome();
+</script>
+</body>
+</html>
